@@ -103,8 +103,10 @@ export default function RsvpForm() {
     <section id="rsvp" className="paper relative py-16 sm:py-24">
       <div className="mx-auto w-full max-w-xl px-6">
         <Reveal className="text-center">
-          <p className="text-base font-bold tracking-normal text-gold-700">
-            ਇਸ ਖਾਸ ਦਿਨ 'ਤੇ ਸਾਡੀਆਂ ਖੁਸ਼ੀਆਂ ਵਿੱਚ ਜ਼ਰੂਰ ਸ਼ਾਮਲ ਹੋਵੋ
+          <p className="shloka text-lg text-gold-700 sm:text-xl">
+            वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः
+            <br />
+            निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा
           </p>
           <h2 className="mt-3 font-script text-4xl text-royal-800 sm:text-5xl">
             Please do <span className="gold-text">join us!</span>
