@@ -109,6 +109,11 @@ function Hero() {
                 {WEDDING.story.her.parents}
               </span>
             )}
+            {WEDDING.story.her.grandparents && (
+              <span className="mt-0.5 block font-serif text-xs font-medium italic tracking-wide text-royal-800 sm:text-sm">
+                {WEDDING.story.her.grandparents}
+              </span>
+            )}
             <span className="my-2 block font-serif text-xl font-semibold italic text-gold-700">&amp;</span>
             <span className="gold-text block font-script text-[64px] leading-[1.05] sm:text-[84px]">
               {WEDDING.groom}

@@ -70,6 +70,7 @@ export const WEDDING = {
       blurb:
         "Packs for every trip like a pro and turns ordinary days into adventures. Creative mind by profession, certified foodie by passion, heart fully Kevin’s.",
       parents: "D/O Mrs Anita Thakur & Mr Ajay Thakur",
+      grandparents: "G/O Lt. Mrs Santoshi Devi & Mr Vasudev Thakur",
     },
   },
 
