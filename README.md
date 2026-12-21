@@ -2,33 +2,19 @@
 
 A cinematic, mobile-first digital wedding invitation. Guests tap a wax-sealed
 royal envelope, watch gold dust rise, then scroll through the countdown,
-scratch-to-reveal date, events, gallery, venue and RSVP — in deep emerald,
-ivory and champagne gold.
+scratch-to-reveal date, events, venue and RSVP — in royal red, ivory and
+champagne gold.
 
 ---
 
-## 📸 Q1: Can I change ALL the photos? — YES ✅
+## 📸 Q1: Photos & gallery — this version is photo-free
 
-**Easiest way (2 minutes, no coding):**
+Deepanshi's invitation intentionally has no photos, no gallery and no
+couple/polaroid sections. The page is built entirely from typography,
+ornaments and CSS backgrounds, so the site stays light and loads quickly.
 
-1. Open the folder `src/assets/images/` — you will see 8 photos:
-   | File | Used for |
-   | --- | --- |
-   | `hero-couple.jpg` | Main couple photo (top of site + gallery) |
-   | `kevin.jpg` | Groom portrait |
-   | `deepanshi.jpg` | Bride portrait |
-   | `haldi.jpg` | Candid / haldi moment |
-   | `mehendi.jpg` | Mehendi / detail shot |
-   | `rings.jpg` | Rings / detail shot |
-   | `silhouette.jpg` | Romantic candid |
-   | `venue.jpg` | Venue / ballroom shot |
-2. Replace any (or all) of them with your own photos — **keep the exact same
-   file names** (e.g. your couple photo must still be called `hero-couple.jpg`).
-3. Push to GitHub (see below) — the site rebuilds automatically with your photos.
-
-**Tips:** JPG format, under ~1 MB each is ideal for fast loading on phones.
-Landscape works best for hero/venue; portrait for Deepanshi/Kevin profiles.
-Captions ("Haldi morning" etc.) can be edited in `src/config.ts` → `photos`.
+The only image is `public/og-cover.jpg` — the 1200×630 graphic used for the
+WhatsApp link preview (no photos in it).
 
 ## 🎵 Q2: Can I change the music? — YES ✅
 
@@ -55,8 +41,8 @@ Almost everything lives in **one file: `src/config.ts`**
 | Names, initials, tagline | `groom`, `bride`, `initials`, `tagline` |
 | ⭐ Wedding date & time | `dateISO` (`YYYY-MM-DDTHH:MM:SS`, 24h). Set `dateTentative: false` once confirmed |
 | Venue, address, map link | `venue`, `city`, `address`, `mapUrl` |
-| Event dates/times | `events` array (`null` → "To Be Announced" chip) |
-| Letter, love story, bios | `invitationMessage`, `loveStory`, `story` |
+| Event dates/times, venues, map links | `events` array (`mapUrl`, `stops`) |
+| Letter, family lines | `invitationMessage`, `story` |
 | Dress-code swatches | `dressCode` |
 | RSVP inbox (optional, free via formspree.io) | `rsvpFormEndpoint` |
 
@@ -157,7 +143,7 @@ jobs:
 error message. Then just press **Re-run jobs**. If it keeps failing, check
 that `package.json` and `vite.config.ts` were uploaded unchanged.
 
-> Every time you change photos/text/music and push again, the site
+> Every time you change text/music and push again, the site
 > re-builds and updates itself in ~2 minutes. Nothing else to do.
 
 ### Option B — Netlify / Vercel (easiest, no settings)
@@ -169,7 +155,7 @@ that `package.json` and `vite.config.ts` were uploaded unchanged.
 ### Option C — Just the single file
 
 Run `npm run build` on your computer → take the single file `dist/index.html`
-(~2 MB, everything inside) → send it to anyone or host it anywhere.
+(~300 KB, everything inside) → send it to anyone or host it anywhere.
 It works even opened directly from a phone's files.
 
 ---
@@ -187,8 +173,8 @@ npm run build    # production build → dist/index.html
 - 3D royal envelope: wax seal → flap opens → card slides out → gold dust
 - Live ticking countdown · scratch-the-gold-leaf date reveal with petal burst
 - Event timeline with Google Maps + Add to Calendar per event
-- Couple profiles, love story, polaroid strip, gallery + lightbox
-- Venue showcase, dress-code swatches, RSVP form with celebration
+- Multi-stop wedding day map links (home, Bali Nagar Gurudwara, Majestic Crown)
+- Photo-free venue showcase, RSVP form with celebration
 - Background music + floating mute/unmute toggle
 - Mobile-first, fast single-file build, reduced-motion friendly
 

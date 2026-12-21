@@ -1,18 +1,35 @@
 /* =====================================================================
    ⭐  EDIT THIS FILE — everything about the wedding lives here.
-   Change names, dates, venue, text, links and photos below.
+   Change names, dates, venue, text and links below.
    ===================================================================== */
 
-import heroCouple from "./assets/images/hero-couple.jpg";
-import kevin from "./assets/images/kevin.jpg";
-import deepanshi from "./assets/images/deepanshi.jpg";
-import haldi from "./assets/images/haldi.jpg";
-import mehendi from "./assets/images/mehendi.jpg";
-import rings from "./assets/images/rings.jpg";
-import silhouette from "./assets/images/silhouette.jpg";
-import venueImg from "./assets/images/venue.jpg";
-
 /* ----------------------------- couple ----------------------------- */
+
+const HOME_ADDRESS =
+  "House No. 17A, Ground Floor, Pocket E, Block F, Sector 27, Noida, Uttar Pradesh 201301";
+const HOME_MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(HOME_ADDRESS)}`;
+const BALI_NAGAR_GURUDWARA_MAP_URL = "https://share.google/ahdyphT5HZJo3eo93";
+const BALI_NAGAR_GURUDWARA_ADDRESS =
+  "8 Najafgarh Road, Old Market, Block F, Bali Nagar, New Delhi, Delhi 110015";
+const VENUE_MAP_URL = "https://maps.app.goo.gl/V2hjGqtgiF5oF9TY6";
+
+export type EventStop = {
+  name: string;
+  address: string;
+  mapUrl: string;
+};
+
+export type WeddingEvent = {
+  id: string;
+  name: string;
+  subtitle: string;
+  dateISO: string;
+  time: string;
+  schedule: string[];
+  venue: string;
+  mapUrl: string;
+  stops?: EventStop[];
+};
 
 export const WEDDING = {
   groom: "Kevin",
@@ -30,7 +47,7 @@ export const WEDDING = {
   venue: "Majestic Crown Banquet",
   city: "New Delhi",
   address: "24, Najafgarh Rd, Block C, Najafgarh Road Industrial Area, New Delhi, Delhi 110015, India",
-  mapUrl: "https://maps.app.goo.gl/V2hjGqtgiF5oF9TY6",
+  mapUrl: VENUE_MAP_URL,
 
   /* ⭐ BACKGROUND MUSIC — YES, you can change it!
      Option 1 (default): leave as null to use the built-in soft
@@ -58,7 +75,6 @@ export const WEDDING = {
     him: {
       name: "Kevin",
       title: "The Groom",
-      photo: kevin,
       blurb:
         "Plans trips like missions and remembers every song you have ever loved. Engineer by profession, one-pan chef by passion, heart fully Deepanshi's.",
       parents: "S/O Mrs Kamaljeet Kaur & Mr Ajaypal Singh",
@@ -66,7 +82,6 @@ export const WEDDING = {
     her: {
       name: "Deepanshi",
       title: "The Bride",
-      photo: deepanshi,
       blurb:
         "Packs for every trip like a pro and turns ordinary days into adventures. Creative mind by profession, certified foodie by passion, heart fully Kevin’s.",
       parents: "D/O Mrs Anita Thakur & Mr Ajay Thakur",
@@ -89,7 +104,8 @@ export const WEDDING = {
         "Mehndi & Sangeet Night 4:00 PM",
         "Followed by dinner",
       ],
-      venue: "Deepanshi's home, New Delhi",
+      venue: `Deepanshi's home · ${HOME_ADDRESS}`,
+      mapUrl: HOME_MAP_URL,
     },
     {
       id: "haldi",
@@ -100,7 +116,8 @@ export const WEDDING = {
       schedule: [
         "Haldi ceremony followed by lunch at 12:00 PM",
       ],
-      venue: "Deepanshi's home, New Delhi",
+      venue: `Deepanshi's home · ${HOME_ADDRESS}`,
+      mapUrl: HOME_MAP_URL,
     },
     {
       id: "wedding",
@@ -114,9 +131,23 @@ export const WEDDING = {
         "Marriage ceremony at Majestic Crown 12:00 PM",
         "Doli / Vidai 5:00 PM",
       ],
-      venue: "Majestic Crown Banquet, 24, Najafgarh Rd, Block C, Najafgarh Road Industrial Area, New Delhi, Delhi 110015, India",
+      venue:
+        "Majestic Crown Banquet, 24, Najafgarh Rd, Block C, Najafgarh Road Industrial Area, New Delhi, Delhi 110015, India",
+      mapUrl: VENUE_MAP_URL,
+      stops: [
+        {
+          name: "Deepanshi's home",
+          address: HOME_ADDRESS,
+          mapUrl: HOME_MAP_URL,
+        },
+        {
+          name: "Bali Nagar Gurudwara",
+          address: BALI_NAGAR_GURUDWARA_ADDRESS,
+          mapUrl: BALI_NAGAR_GURUDWARA_MAP_URL,
+        },
+      ],
     },
-  ],
+  ] satisfies WeddingEvent[],
 
   /* --------------------------- venue --------------------------- */
 
@@ -151,38 +182,6 @@ export const WEDDING = {
       { name: "Dusty Rose", hex: "#C98A8A" },
     ],
   },
-
-  /* --------------------------- photos --------------------------- */
-  /* ⭐ YES — you can change ALL photos!
-     EASIEST WAY: open the folder `src/assets/images/` and replace the
-     .jpg files with your own photos, KEEPING THE SAME FILE NAMES:
-       hero-couple.jpg  → main couple photo (hero + gallery)
-       kevin.jpg        → groom portrait
-       deepanshi.jpg    → bride portrait
-       haldi.jpg        → candid / haldi moment
-       mehendi.jpg      → mehendi / details
-       rings.jpg        → rings / details
-       silhouette.jpg   → romantic candid
-       venue.jpg        → venue / ballroom shot
-     Then push to GitHub — the site rebuilds with your photos.
-     (Tip: landscape photos look best for hero/venue; portrait for profiles.) */
-
-  photos: {
-    hero: heroCouple,
-    gallery: [
-      { src: heroCouple, caption: "The two of them" },
-      { src: rings, caption: "The promise" },
-      { src: silhouette, caption: "Golden hour" },
-      { src: kevin, caption: "His moment" },
-      { src: deepanshi, caption: "Her moment" },
-    ],
-    polaroids: [
-      { src: rings, caption: "the promise" },
-      { src: silhouette, caption: "golden hour" },
-    ],
-  },
-
-  venueImage: venueImg,
 
   /* --------------------------- rsvp --------------------------- */
 

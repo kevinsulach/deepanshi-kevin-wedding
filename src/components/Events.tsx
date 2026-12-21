@@ -1,21 +1,37 @@
-import { WEDDING, formatDate } from "../config";
+import { WEDDING, formatDate, type WeddingEvent } from "../config";
 import { Reveal } from "../lib/reveal";
 import { CalendarIcon, CalendarPlusIcon, ClockIcon, MapPinIcon } from "./Ornaments";
 
-type WeddingEvent = (typeof WEDDING.events)[number];
-
 function icsStamp(d: Date) {
   return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+}
+
+function escapeICS(value: string) {
+  return value
+    .replace(/\\/g, "\\\\")
+    .replace(/\r?\n/g, "\\n")
+    .replace(/,/g, "\\,")
+    .replace(/;/g, "\\;");
 }
 
 function mapUrlFor(venue: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}`;
 }
 
+function eventMapUrl(ev: WeddingEvent) {
+  return ev.mapUrl || mapUrlFor(ev.venue);
+}
+
 function downloadICS(ev: WeddingEvent) {
   if (!ev.dateISO) return;
   const start = new Date(ev.dateISO);
   const end = new Date(start.getTime() + 5 * 3_600_000);
+  const description = [
+    ev.subtitle ?? "",
+    ...(ev.stops ?? []).map((stop) => `${stop.name}: ${stop.address}`),
+  ]
+    .filter(Boolean)
+    .join("\n");
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -26,10 +42,10 @@ function downloadICS(ev: WeddingEvent) {
     `DTSTAMP:${icsStamp(new Date())}`,
     `DTSTART:${icsStamp(start)}`,
     `DTEND:${icsStamp(end)}`,
-    `SUMMARY:${ev.name} — Deepanshi & Kevin`,
-    `LOCATION:${ev.venue}`,
-    `DESCRIPTION:${ev.subtitle ?? ""}`,
-    `URL:${mapUrlFor(ev.venue)}`,
+    `SUMMARY:${escapeICS(`${ev.name} — Deepanshi & Kevin`)}`,
+    `LOCATION:${escapeICS(ev.venue)}`,
+    `DESCRIPTION:${escapeICS(description)}`,
+    `URL:${eventMapUrl(ev)}`,
     "END:VEVENT",
     "END:VCALENDAR",
   ];
@@ -86,10 +102,34 @@ function EventCard({ ev, index }: { ev: WeddingEvent; index: number }) {
               <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
               <span>{ev.venue}</span>
             </span>
+
+            {ev.stops && ev.stops.length > 0 && (
+              <div className="mt-1 space-y-3 border-t border-gold-500/15 pt-4">
+                <p className="kicker text-gold-400/80">Also on this day</p>
+                {ev.stops.map((stop) => (
+                  <div key={stop.name} className="flex items-start gap-2.5">
+                    <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
+                    <span>
+                      <span className="font-semibold text-gold-200">{stop.name}</span>
+                      {" · "}
+                      <span>{stop.address}</span>{" "}
+                      <a
+                        href={stop.mapUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 whitespace-nowrap font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-300 underline decoration-gold-500/50 underline-offset-4 transition-colors hover:text-gold-100"
+                      >
+                        Map ↗
+                      </a>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <a className="btn btn-gold" href={mapUrlFor(ev.venue)} target="_blank" rel="noreferrer">
+            <a className="btn btn-gold" href={eventMapUrl(ev)} target="_blank" rel="noreferrer">
               <MapPinIcon className="h-3.5 w-3.5" />
               View on Map
             </a>

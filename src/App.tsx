@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import Countdown from "./components/Countdown";
 import Envelope from "./components/Envelope";
 import Events from "./components/Events";
-import Gallery from "./components/Gallery";
 import Glitter from "./components/Glitter";
 import MusicToggle from "./components/MusicToggle";
 import {
@@ -179,132 +178,43 @@ function Letter() {
   );
 }
 
-/* -------------------------------- couple -------------------------------- */
-
-function Story() {
-  const { him, her } = WEDDING.story;
-  const tilts = [-3, 2.5, -1.5];
-
-  const Profile = ({
-    person,
-    index,
-    from,
-  }: {
-    person: typeof him;
-    index: number;
-    from: "left" | "right";
-  }) => (
-    <Reveal from={from} delay={index * 120}>
-      <div className="text-center">
-        <div className="frame-double mx-auto max-w-[230px] bg-ivory-50 p-2">
-          <div className="overflow-hidden">
-            <img
-              src={person.photo}
-              alt={person.name}
-              loading="lazy"
-              className="aspect-[4/5] w-full object-cover"
-            />
-          </div>
-        </div>
-        <h3 className="gold-text mt-6 font-script text-5xl">{person.name}</h3>
-        <p className="kicker mt-2 text-royal-900">{person.title}</p>
-        <p className="mx-auto mt-4 max-w-[280px] font-serif text-[17px] font-medium leading-relaxed text-royal-950">
-          {person.blurb}
-        </p>
-      </div>
-    </Reveal>
-  );
-
-  return (
-    <section id="couple" className="paper relative overflow-hidden py-16 sm:py-24">
-      <MandalaRing className="absolute -right-28 -top-28 h-80 w-80 text-gold-500/15 [animation:spinSlow_70s_linear_infinite]" />
-      <MandalaRing className="absolute -bottom-32 -left-32 h-80 w-80 text-gold-500/10 [animation:spinSlow_90s_linear_infinite_reverse]" />
-
-      <div className="mx-auto w-full max-w-3xl px-6">
-        <Reveal className="text-center">
-          <p className="kicker text-gold-600">The couple</p>
-          <h2 className="mt-3 font-script text-4xl text-royal-800 sm:text-5xl">
-            Two hearts, one <span className="gold-text">promise</span>
-          </h2>
-        </Reveal>
-
-        <Reveal delay={140} from="zoom">
-          <figure className="mx-auto mt-12 max-w-sm">
-            <div className="frame-double bg-ivory-50 p-2">
-              <div className="overflow-hidden">
-                <img
-                  src={WEDDING.photos.hero}
-                  alt={`${WEDDING.bride} and ${WEDDING.groom}`}
-                  className="w-full object-cover transition-transform duration-[2000ms] ease-out hover:scale-[1.04]"
-                />
-              </div>
-            </div>
-            <figcaption className="mt-3 text-center font-serif text-base font-semibold italic text-royal-900 sm:text-lg">
-              Two souls, one shared destiny
-            </figcaption>
-          </figure>
-        </Reveal>
-
-        <div className="mt-16 grid gap-12 sm:grid-cols-2 sm:gap-10">
-          <Profile person={her} index={0} from="left" />
-          <Profile person={him} index={1} from="right" />
-        </div>
-
-        <Reveal delay={120}>
-          <div className="mx-auto mt-16 max-w-lg text-center">
-            <Divider className="mx-auto h-6 w-44 text-gold-600" />
-            <p className="mt-6 font-serif text-xl font-medium italic leading-relaxed text-royal-950">
-              {WEDDING.loveStory}
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="no-scrollbar -mx-6 mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-3">
-          {WEDDING.photos.polaroids.map((p, i) => (
-            <div
-              key={i}
-              className="polaroid w-[58vw] min-w-[230px] shrink-0 snap-center sm:min-w-[250px]"
-              style={{ transform: `rotate(${tilts[i % tilts.length]}deg)` }}
-            >
-              <img src={p.src} alt={p.caption} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-              <p className="pt-3 pb-2.5 text-center font-script text-2xl text-royal-800">{p.caption}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* -------------------------------- venue --------------------------------- */
 
 function Venue() {
   return (
-    <section id="venue">
-      <div className="relative h-[72vh] min-h-[480px] overflow-hidden">
-        <img
-          src={WEDDING.venueImage}
-          alt={`${WEDDING.venue} ballroom`}
-          className="kenburns absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-royal-950 via-royal-950/45 to-royal-950/25" />
+    <section id="venue" className="damask relative overflow-hidden py-20 sm:py-28">
+      <div className="hairline-h absolute left-0 right-0 top-0" />
+      <div className="hairline-h absolute bottom-0 left-0 right-0" />
+      <MandalaRing className="absolute -left-28 top-1/2 h-80 w-80 -translate-y-1/2 text-gold-500/10 [animation:spinSlow_90s_linear_infinite]" />
+      <MandalaRing className="absolute -right-28 top-1/2 h-80 w-80 -translate-y-1/2 text-gold-500/10 [animation:spinSlow_80s_linear_infinite_reverse]" />
 
-        <div className="absolute inset-x-0 bottom-0 px-6 pb-10 text-center sm:pb-14">
-          <Reveal>
-            <p className="kicker text-gold-300">The venue</p>
-            <h2 className="gold-text mt-2 font-script text-5xl sm:text-6xl">{WEDDING.venue}</h2>
-            <p className="mt-2 font-serif text-xl font-medium italic text-ivory-50">
-              {WEDDING.city} · India
-            </p>
-            <p className="mx-auto mt-3 max-w-md font-sans text-xs font-semibold tracking-[0.14em] text-ivory-50/90">
+      <div className="relative mx-auto w-full max-w-2xl px-6 text-center">
+        <Reveal>
+          <p className="kicker text-gold-300">The venue</p>
+          <h2 className="gold-text mt-3 font-script text-5xl sm:text-6xl">{WEDDING.venue}</h2>
+          <Divider className="mx-auto mt-5 h-6 w-48 text-gold-500/80" />
+          <p className="mt-4 font-serif text-xl font-medium italic text-ivory-50">
+            {WEDDING.city} · India
+          </p>
+          <p className="mx-auto mt-5 max-w-lg font-serif text-lg font-medium italic leading-relaxed text-ivory-200/85">
+            {WEDDING.venueBlurb}
+          </p>
+        </Reveal>
+
+        <Reveal delay={140}>
+          <div className="frame-double mx-auto mt-10 max-w-xl bg-royal-950/55 px-6 py-8 sm:px-10 sm:py-9">
+            <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-gold-500/50 bg-royal-900/60 text-gold-400">
+              <MapPinIcon className="h-5 w-5" />
+            </span>
+            <p className="mt-4 font-sans text-[11px] font-semibold uppercase leading-relaxed tracking-[0.18em] text-ivory-50/90">
               {WEDDING.address}
             </p>
             <a className="btn btn-gold mt-6" href={WEDDING.mapUrl} target="_blank" rel="noreferrer">
               <MapPinIcon className="h-3.5 w-3.5" />
               View on Google Maps
             </a>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -361,7 +271,6 @@ function Footer() {
   const links = [
     ["#date", "The Date"],
     ["#venue", "Venue"],
-    ["#gallery", "Gallery"],
     ["#rsvp", "RSVP"],
   ];
   return (
@@ -440,8 +349,6 @@ export default function App() {
         <Countdown />
         <Letter />
         <Events />
-        <Story />
-        <Gallery />
         <Venue />
         <RsvpForm />
       </main>
