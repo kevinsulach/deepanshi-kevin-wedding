@@ -25,7 +25,7 @@ function eventMapUrl(ev: WeddingEvent) {
 function downloadICS(ev: WeddingEvent) {
   if (!ev.dateISO) return;
   const start = new Date(ev.dateISO);
-  const end = new Date(start.getTime() + 5 * 3_600_000);
+  const end = new Date(start.getTime() + (ev.durationHours ?? 5) * 3_600_000);
   const description = [
     ev.subtitle ?? "",
     ...(ev.stops ?? []).map((stop) => `${stop.name}: ${stop.address}`),

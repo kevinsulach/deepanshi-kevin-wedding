@@ -24,6 +24,7 @@ export type WeddingEvent = {
   name: string;
   subtitle: string;
   dateISO: string;
+  durationHours?: number;
   time: string;
   schedule: string[];
   venue: string;
@@ -120,24 +121,14 @@ export const WEDDING = {
       mapUrl: HOME_MAP_URL,
     },
     {
-      id: "haldi",
-      name: "Haldi Ceremony",
-      subtitle: "Haldi ceremony at Deepanshi's home · 11:00 AM onwards",
+      id: "haldi-chooda",
+      name: "Haldi & Chooda Ceremony",
+      subtitle: "Haldi 11:00 AM onwards · Chooda 6:00 PM onwards at Deepanshi's home",
       dateISO: "2027-01-21T11:00:00",
+      durationHours: 11,
       time: "11:00 AM",
       schedule: [
         "Haldi 11:00 AM onwards",
-      ],
-      venue: `Deepanshi's home · ${HOME_ADDRESS}`,
-      mapUrl: HOME_MAP_URL,
-    },
-    {
-      id: "chooda",
-      name: "Chooda Ceremony",
-      subtitle: "Chooda ceremony at Deepanshi's home · 6:00 PM onwards",
-      dateISO: "2027-01-21T18:00:00",
-      time: "6:00 PM",
-      schedule: [
         "Chooda 6:00 PM onwards",
       ],
       venue: `Deepanshi's home · ${HOME_ADDRESS}`,
