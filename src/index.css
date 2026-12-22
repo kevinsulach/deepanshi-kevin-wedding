@@ -149,6 +149,48 @@ body {
   pointer-events: none;
 }
 
+/* ---------------------- hero artwork card ------------------------- */
+
+.hero-card {
+  /* rose-paper base that melts into the artwork's blush watercolour sky */
+  background-color: #fbf1ef;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    radial-gradient(90% 55% at 10% 6%, rgba(245, 216, 221, 0.5), transparent 62%),
+    radial-gradient(85% 55% at 92% 12%, rgba(252, 233, 230, 0.65), transparent 66%),
+    linear-gradient(180deg, #fcf4f2 0%, #fbf0ee 48%, #f9eceb 100%);
+  background-size: 180px 180px, auto, auto, auto;
+  box-shadow:
+    0 34px 70px -42px rgba(124, 10, 30, 0.42),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.hero-card-art {
+  --hero-gap: 12px;
+  position: relative;
+  width: 94%;
+  aspect-ratio: 1080 / 1105;
+  /* pin the top of the illustration just below the invitation text */
+  margin: calc(var(--hero-gap) - 43.9%) auto 0;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% auto;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0, #000 104px, #000 100%),
+    linear-gradient(to right, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0, #000 104px, #000 100%),
+    linear-gradient(to right, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
+  mask-composite: intersect;
+}
+@media (min-width: 640px) {
+  .hero-card-art {
+    --hero-gap: 14px;
+  }
+}
+
 /* --------------------------- buttons ------------------------------ */
 
 .btn {

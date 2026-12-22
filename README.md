@@ -13,8 +13,12 @@ Deepanshi's invitation intentionally has no photos, no gallery and no
 couple/polaroid sections. The page is built entirely from typography,
 ornaments and CSS backgrounds, so the site stays light and loads quickly.
 
-The only image is `public/og-cover.jpg` — the 1200×630 graphic used for the
-WhatsApp link preview (no photos in it).
+Neither of the two images in `public/` is a photograph:
+
+- `public/og-cover.jpg` — the 1200×630 graphic used for the WhatsApp link
+  preview (no photos in it).
+- `public/hero-couple-bg.jpg` — the blush watercolour illustration of the
+  bride and groom used as the background artwork of the centre invitation card.
 
 ## 🎵 Q2: Can I change the music? — YES ✅
 

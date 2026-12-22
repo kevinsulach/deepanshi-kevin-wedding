@@ -66,7 +66,7 @@ const HERO_PETALS = [
 
 function Hero() {
   return (
-    <header className="paper relative flex min-h-svh items-center justify-center overflow-hidden px-4 py-14 sm:px-6">
+    <header className="paper relative flex min-h-svh items-center justify-center overflow-hidden px-4 py-5 sm:px-6">
       {HERO_PETALS.map((p, i) => (
         <span
           key={i}
@@ -88,19 +88,14 @@ function Hero() {
         />
       ))}
 
-      <div className="frame-double relative w-full max-w-xl bg-ivory-50/70 px-6 py-10 backdrop-blur-[2px] sm:px-12 sm:py-14">
-        <CornerFlourish className="absolute left-2 top-2 h-10 w-10 text-gold-500/80" />
-        <CornerFlourish className="absolute right-2 top-2 h-10 w-10 rotate-90 text-gold-500/80" />
-        <CornerFlourish className="absolute bottom-2 right-2 h-10 w-10 rotate-180 text-gold-500/80" />
-        <CornerFlourish className="absolute bottom-2 left-2 h-10 w-10 -rotate-90 text-gold-500/80" />
-
-        <div className="text-center">
+      <div className="hero-card frame-double relative w-full max-w-xl overflow-hidden">
+        <div className="relative z-10 px-6 pt-8 text-center sm:px-12 sm:pt-9">
           <Monogram className="mx-auto h-14 w-14 text-gold-600" />
 
-          <p className="kicker mt-6 text-royal-900">{WEDDING.tagline}</p>
+          <p className="kicker mt-4 text-royal-900">{WEDDING.tagline}</p>
 
-          <h1 className="mt-4">
-            <span className="gold-text block pt-1 font-script text-[64px] leading-[1.05] sm:text-[84px]">
+          <h1 className="mt-3">
+            <span className="gold-text block pt-1 font-script text-[64px] leading-[1.05] sm:text-[80px]">
               {WEDDING.bride}
             </span>
             {WEDDING.story.her.parents && (
@@ -114,7 +109,7 @@ function Hero() {
               </span>
             )}
             <span className="my-2 block font-serif text-xl font-semibold italic text-gold-700">&amp;</span>
-            <span className="gold-text block font-script text-[64px] leading-[1.05] sm:text-[84px]">
+            <span className="gold-text block font-script text-[64px] leading-[1.05] sm:text-[80px]">
               {WEDDING.groom}
             </span>
             {WEDDING.story.him.parents && (
@@ -124,14 +119,26 @@ function Hero() {
             )}
           </h1>
 
-          <Divider className="mx-auto mt-5 h-6 w-52 text-gold-600 sm:w-60" />
+          <Divider className="mx-auto mt-4 h-6 w-52 text-gold-600 sm:w-60" />
 
-          <p className="mt-5 font-serif text-xl font-semibold italic leading-relaxed text-royal-900">
+          <p className="mt-4 font-serif text-xl font-semibold italic leading-snug text-royal-900">
             request the honour of your presence
             <br />
             at their wedding
           </p>
         </div>
+
+        {/* Watercolour couple artwork — background of the card */}
+        <div
+          aria-hidden="true"
+          className="hero-card-art"
+          style={{ backgroundImage: "url(./hero-couple-bg.jpg)" }}
+        />
+
+        <CornerFlourish className="absolute left-2 top-2 z-20 h-10 w-10 text-gold-500/80" />
+        <CornerFlourish className="absolute right-2 top-2 z-20 h-10 w-10 rotate-90 text-gold-500/80" />
+        <CornerFlourish className="absolute bottom-2 right-2 z-20 h-10 w-10 rotate-180 text-gold-500/80" />
+        <CornerFlourish className="absolute bottom-2 left-2 z-20 h-10 w-10 -rotate-90 text-gold-500/80" />
       </div>
     </header>
   );
