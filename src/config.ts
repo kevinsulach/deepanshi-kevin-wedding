@@ -7,7 +7,7 @@
 
 const HOME_ADDRESS =
   "House No. 17A, Ground Floor, Pocket E, Block F, Sector 27, Noida, Uttar Pradesh 201301";
-const HOME_MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(HOME_ADDRESS)}`;
+const HOME_MAP_URL = "https://maps.app.goo.gl/hdExaCR9zsENXMNi7";
 const BALI_NAGAR_GURUDWARA_MAP_URL = "https://share.google/ahdyphT5HZJo3eo93";
 const BALI_NAGAR_GURUDWARA_ADDRESS =
   "8 Najafgarh Road, Old Market, Block F, Bali Nagar, New Delhi, Delhi 110015";
