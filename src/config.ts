@@ -95,6 +95,18 @@ export const WEDDING = {
      "To Be Announced" chip and hides the calendar button automatically. */
   events: [
     {
+      id: "kirtan",
+      name: "Kirtan",
+      subtitle: "Kirtan at Deepanshi's home · 10:00 AM onwards",
+      dateISO: "2027-01-17T10:00:00",
+      time: "10:00 AM",
+      schedule: [
+        "Kirtan 10:00 AM onwards",
+      ],
+      venue: `Deepanshi's home · ${HOME_ADDRESS}`,
+      mapUrl: HOME_MAP_URL,
+    },
+    {
       id: "mehndi",
       name: "Mehndi & Sangeet Night",
       subtitle: "Mehndi & Sangeet 4:00 PM · followed by dinner",
@@ -109,12 +121,24 @@ export const WEDDING = {
     },
     {
       id: "haldi",
-      name: "Haldi Ceremony & Lunch",
-      subtitle: "Haldi ceremony followed by lunch at 12:00 PM",
-      dateISO: "2027-01-21T12:00:00",
-      time: "12:00 PM",
+      name: "Haldi Ceremony",
+      subtitle: "Haldi ceremony at Deepanshi's home · 11:00 AM onwards",
+      dateISO: "2027-01-21T11:00:00",
+      time: "11:00 AM",
       schedule: [
-        "Haldi ceremony followed by lunch at 12:00 PM",
+        "Haldi 11:00 AM onwards",
+      ],
+      venue: `Deepanshi's home · ${HOME_ADDRESS}`,
+      mapUrl: HOME_MAP_URL,
+    },
+    {
+      id: "chooda",
+      name: "Chooda Ceremony",
+      subtitle: "Chooda ceremony at Deepanshi's home · 6:00 PM onwards",
+      dateISO: "2027-01-21T18:00:00",
+      time: "6:00 PM",
+      schedule: [
+        "Chooda 6:00 PM onwards",
       ],
       venue: `Deepanshi's home · ${HOME_ADDRESS}`,
       mapUrl: HOME_MAP_URL,
@@ -122,11 +146,10 @@ export const WEDDING = {
     {
       id: "wedding",
       name: "The Wedding",
-      subtitle: "5:00 AM Choora Ceremony at Deepanshi's home · 9:30 AM Laavan Phere at Bali Nagar Gurudwara · 12:00 PM Marriage ceremony at Majestic Crown · 5:00 PM Doli / Vidai",
+      subtitle: "9:30 AM Laavan Phere at Bali Nagar Gurudwara · 12:00 PM Marriage ceremony at Majestic Crown · 5:00 PM Doli / Vidai",
       dateISO: "2027-01-22T09:30:00",
       time: "9:30 AM",
       schedule: [
-        "Choora Ceremony at Deepanshi's home 5:00 AM",
         "Laavan Phere at Bali Nagar Gurudwara 9:30 AM",
         "Marriage ceremony at Majestic Crown 12:00 PM",
         "Doli / Vidai 5:00 PM",
@@ -135,11 +158,6 @@ export const WEDDING = {
         "Majestic Crown Banquet, 24, Najafgarh Rd, Block C, Najafgarh Road Industrial Area, New Delhi, Delhi 110015, India",
       mapUrl: VENUE_MAP_URL,
       stops: [
-        {
-          name: "Deepanshi's home",
-          address: HOME_ADDRESS,
-          mapUrl: HOME_MAP_URL,
-        },
         {
           name: "Bali Nagar Gurudwara",
           address: BALI_NAGAR_GURUDWARA_ADDRESS,
